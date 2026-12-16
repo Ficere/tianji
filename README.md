@@ -290,7 +290,7 @@ pip install -r requirements.txt
 
 | 依赖 | 必需性 | 缺失时的降级行为 |
 |------|--------|----------------|
-| `zhdate` | **必需** | 农历退化为「正月初一」，**称骨结果不可用** |
+| `lunar-lite` | **必需** | 农历退化为「正月初一」，**称骨结果不可用** |
 | `timezonefinder` + `pytz` | 境外出生地必需 | 时区按经度粗略估算，遇夏令时/历史时区变更时上升星座可能偏差约 1 小时 |
 | `jsonschema` | **必需** | 输入、reading 和 HTML 渲染会拒绝继续执行 |
 
@@ -357,7 +357,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 ```
 
 > `bazi` 字段可省略，脚本基于天文算法自动计算完整四柱。若提供了 bazi，脚本会自动校验并修正。
-> `lunar` 字段可省略（需 `zhdate`）。`surname_len` 也可省略，复姓会自动识别；仅在自动识别不符预期时才需手工指定。
+> `lunar` 字段可省略（需 `lunar-lite`）。`surname_len` 也可省略，复姓会自动识别；仅在自动识别不符预期时才需手工指定。
 > 推荐填写 `birth_city` 以启用真太阳时校正与上升星座。
 
 </details>

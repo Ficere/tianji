@@ -36,20 +36,20 @@ import argparse
 import math
 import datetime
 
-# 公历→农历转换（zhdate库，pip install zhdate）
+# 公历→农历转换（lunar-lite库，pip install lunar-lite）
 try:
-    from zhdate import ZhDate as _ZhDate
-    ZHDATE_AVAILABLE = True
+    from lunar_lite import solar_to_lunar as _solar_to_lunar
+    LUNAR_LITE_AVAILABLE = True
     def solar_to_lunar(year, month, day):
         """公历转农历，返回 (lunar_month, lunar_day)。
-        依赖 zhdate 库。若库不可用则返回 (1, 1) 并打印警告。
+        依赖 lunar-lite 库。若库不可用则返回 (1, 1) 并打印警告。
         """
-        d = _ZhDate.from_datetime(datetime.datetime(year, month, day))
-        return d.lunar_month, d.lunar_day
+        d = _solar_to_lunar(datetime.date(year, month, day))
+        return d.month, d.day
 except ImportError:
-    ZHDATE_AVAILABLE = False
+    LUNAR_LITE_AVAILABLE = False
     def solar_to_lunar(year, month, day):
-        print("⚠️ 警告：zhdate库未安装，无法自动转换农历，称骨计算将不准确。请运行: pip install zhdate", file=sys.stderr)
+        print("⚠️ 警告：lunar-lite库未安装，无法自动转换农历，称骨计算将不准确。请运行: pip install lunar-lite", file=sys.stderr)
         return 1, 1
 
 # ============================================================
@@ -1958,13 +1958,13 @@ def analyze_person(member):
     if "month" in lunar and "day" in lunar:
         lunar_month = int(lunar["month"])
         lunar_day = int(lunar["day"])
-    elif not ZHDATE_AVAILABLE:
+    elif not LUNAR_LITE_AVAILABLE:
         lunar_month, lunar_day = solar_to_lunar(p_year, p_month, p_day)
         warnings.append({
             "code": "ZHDATE_MISSING",
             "field": "chenggu",
             "severity": "high",
-            "message": "未安装 zhdate，农历退化为正月初一，称骨结果不可用。请 pip install zhdate 后重算。",
+            "message": "未安装 lunar-lite，农历退化为正月初一，称骨结果不可用。请 pip install lunar-lite 后重算。",
         })
     else:
         lunar_month, lunar_day = solar_to_lunar(p_year, p_month, p_day)

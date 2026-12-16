@@ -43,7 +43,7 @@ jobs:
         run: |
           python - <<'PY'
           import importlib.util, sys
-          missing = [m for m in ("zhdate", "timezonefinder", "pytz", "markdown", "bleach", "weasyprint")
+          missing = [m for m in ("lunar_lite", "timezonefinder", "pytz", "markdown", "bleach", "weasyprint")
                      if not importlib.util.find_spec(m)]
           if missing:
               sys.exit(f"❌ 缺少运行时依赖: {', '.join(missing)}")
